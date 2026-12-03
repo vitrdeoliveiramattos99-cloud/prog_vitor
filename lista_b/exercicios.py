@@ -14,47 +14,131 @@ o mesmo contrato da aula05.
 def passagem_bubble(lista):
     """Uma unica passagem completa da esquerda para a direita, trocando
     vizinhos fora de ordem. Devolve uma copia; nao altera a entrada."""
-    pass
+    copia = lista.copy()
+    for i in range(len(copia) - 1):
+        if copia[i] > copia[i + 1]:
+            copia[i], copia[i + 1] = copia[i + 1], copia[i]
+    return copia
 
 
 def bubble_sort(lista):
     """Bubble sort crescente, parando quando uma passagem nao faz troca.
     Devolve (lista_ordenada, comparacoes, trocas): conte toda comparacao
     entre vizinhos e somente as trocas que acontecerem."""
-    pass
+    copia = lista.copy()
+    n = len(copia)
+    comparacoes = 0
+    trocas = 0
+
+    for passada in range(n - 1):
+        trocou = False
+        for i in range(n - 1 - passada):
+            comparacoes += 1
+            if copia[i] > copia[i + 1]:
+                copia[i], copia[i + 1] = copia[i + 1], copia[i]
+                trocas += 1
+                trocou = True
+        if not trocou:
+            break
+
+    return (copia, comparacoes, trocas)
 
 
 def selection_sort(lista):
     """Selection sort crescente. Devolve (lista_ordenada, comparacoes,
     trocas): conte cada comparacao entre candidatos e as trocas reais
     (nao conte a troca de um valor consigo mesmo)."""
-    pass
+    copia = lista.copy()
+    n = len(copia)
+    comparacoes = 0
+    trocas = 0
+
+    for i in range(n - 1):
+        indice_menor = i
+        for j in range(i + 1, n):
+            comparacoes += 1
+            if copia[j] < copia[indice_menor]:
+                indice_menor = j
+
+        if indice_menor != i:
+            copia[i], copia[indice_menor] = copia[indice_menor], copia[i]
+            trocas += 1
+
+    return (copia, comparacoes, trocas)
 
 
 def insertion_sort(lista):
     """Insira cada proximo valor na posicao certa do trecho ja ordenado.
     Devolve uma copia; nao altera a entrada."""
-    pass
+    copia = lista.copy()
+    n = len(copia)
+
+    for i in range(n - 1):
+        atual = lista[i]
+        j = i - 1
+        while j >= 0 and copia[j] > atual:
+            copia[j + 1] = copia 
+            j = j - 1
+        copia[j + 1] = atual
+
+    return copia
 
 
 def quicksort(lista):
     """(Desafio) Quicksort recursivo, separando menores, iguais e maiores
     que o pivo. Devolve uma copia."""
-    pass
+    copia = lista.copy()
 
+    if len(lista) <= 1:
+        return copia.copy()
+
+    pivo = copia[len(lista) // 2]
+    menores = []
+    iguais = []
+    maiores = []
+    for i in copia:
+        if i < pivo:
+            menores.append(i)
+        elif i > pivo:
+            maiores.append(i)
+        else:
+            iguais.append(i)
+
+    return quicksort(menores) + iguais + quicksort(maiores)
 
 # ---------- Bloco 2: dois indices e janela ----------
 
 def eh_palindromo(texto):
     """True se a sequencia for igual de tras para frente. Maiusculas e
     espacos contam."""
-    pass
+    esquerda = 0
+    direita = len(texto) - 1
+
+    while esquerda < direita:
+        if texto[esquerda] != texto[direita]:
+            return False
+    esquerda = esquerda + 1
+    direita = direita -1
+
+    return True
 
 
 def par_que_soma(lista, alvo):
     """Lista JA ORDENADA. Dois indices distintos cuja soma e alvo, ou
     (-1, -1). Use dois indices, sem laco dentro de laco."""
-    pass
+    esquerda = 0
+    direita = len(lista) -1
+
+    while esquerda < direita:
+        soma = lista[esquerda] + lista[direita]
+        if soma == alvo:
+            return esquerda, direita
+        elif soma < alvo:
+            esquerda = esquerda + 1
+        else
+            direita = direita - 1
+
+    return -1, -1
 
 
 def remove_repetidos_ordenada(lista):
