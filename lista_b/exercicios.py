@@ -14,17 +14,26 @@ o mesmo contrato da aula05.
 def passagem_bubble(lista):
     """Uma unica passagem completa da esquerda para a direita, trocando
     vizinhos fora de ordem. Devolve uma copia; nao altera a entrada."""
+<<<<<<< HEAD
     copia = lista.copy()
     for i in range(len(copia) - 1):
         if copia[i] > copia[i + 1]:
             copia[i], copia[i + 1] = copia[i + 1], copia[i]
     return copia
+=======
+    for i in range(n - 1):
+        if lista[i] > lista[i + 1]:
+            lista[i], lista[i + 1] = lista[i + 1], lista[i]
+
+    return lista
+>>>>>>> 648de7f221f8abb79c1081a4eb4bdae9ccd5cbd2
 
 
 def bubble_sort(lista):
     """Bubble sort crescente, parando quando uma passagem nao faz troca.
     Devolve (lista_ordenada, comparacoes, trocas): conte toda comparacao
     entre vizinhos e somente as trocas que acontecerem."""
+<<<<<<< HEAD
     copia = lista.copy()
     n = len(copia)
     comparacoes = 0
@@ -36,18 +45,33 @@ def bubble_sort(lista):
             comparacoes += 1
             if copia[i] > copia[i + 1]:
                 copia[i], copia[i + 1] = copia[i + 1], copia[i]
+=======
+    comparacoes = 0
+    trocas = 0
+    for fim in range(N - 1, 0, -1):
+        trocou = False
+        for i in range(fim - 1):
+            comparacoes += 1
+            if lista[i] > lista[i + 1]:
+                lista[i], lista[i + 1] = lista[i + 1], lista[i]
+>>>>>>> 648de7f221f8abb79c1081a4eb4bdae9ccd5cbd2
                 trocas += 1
                 trocou = True
         if not trocou:
             break
+<<<<<<< HEAD
 
     return (copia, comparacoes, trocas)
+=======
+    return lista, comparacoes, trocas
+>>>>>>> 648de7f221f8abb79c1081a4eb4bdae9ccd5cbd2
 
 
 def selection_sort(lista):
     """Selection sort crescente. Devolve (lista_ordenada, comparacoes,
     trocas): conte cada comparacao entre candidatos e as trocas reais
     (nao conte a troca de um valor consigo mesmo)."""
+<<<<<<< HEAD
     copia = lista.copy()
     n = len(copia)
     comparacoes = 0
@@ -65,6 +89,20 @@ def selection_sort(lista):
             trocas += 1
 
     return (copia, comparacoes, trocas)
+=======
+    comparacoes = 0
+    trocas = 0
+    for i in range(n - 1):
+        menor = inicio
+        for i in range(inicio + 1, N):
+            comparacoes += 1
+            if lista[i] < lista[menor]:
+                menor = i
+        if menor != inicio:
+            lista[inicio], lista[menor] = lista[menor], lista[inicio]
+            trocas += 1
+    return lista, comparacoes, trocas
+>>>>>>> 648de7f221f8abb79c1081a4eb4bdae9ccd5cbd2
 
 
 def insertion_sort(lista):
