@@ -19,13 +19,6 @@ def passagem_bubble(lista):
         if copia[i] > copia[i + 1]:
             copia[i], copia[i + 1] = copia[i + 1], copia[i]
     return copia
-=======
-    for i in range(n - 1):
-        if lista[i] > lista[i + 1]:
-            lista[i], lista[i + 1] = lista[i + 1], lista[i]
-
-    return lista
-
 
 
 def bubble_sort(lista):
@@ -58,8 +51,6 @@ def bubble_sort(lista):
             break
 
     return (copia, comparacoes, trocas)
-    return lista, comparacoes, trocas
-
 
 def selection_sort(lista):
     """Selection sort crescente. Devolve (lista_ordenada, comparacoes,
@@ -82,19 +73,6 @@ def selection_sort(lista):
             trocas += 1
 
     return (copia, comparacoes, trocas)
-    comparacoes = 0
-    trocas = 0
-    for i in range(n - 1):
-        menor = inicio
-        for i in range(inicio + 1, N):
-            comparacoes += 1
-            if lista[i] < lista[menor]:
-                menor = i
-        if menor != inicio:
-            lista[inicio], lista[menor] = lista[menor], lista[inicio]
-            trocas += 1
-    return lista, comparacoes, trocas
-
 
 
 def insertion_sort(lista):
