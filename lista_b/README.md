@@ -74,3 +74,11 @@ primeiro e último).
 > Ordenar 1.000 valores levou 1 segundo; ordenar 2.000 valores levou 4 segundos. Que crescimento isso sugere? Compare com o que aconteceria num crescimento quadrático quando n dobra, e explique por que uma medição isolada não prova a complexidade.
 
 O corretor automático não lê essa questão; ela é corrigida à mão.
+
+Os dados mostram que o crescimento é quadratico O(n2). Em um algoritmo assim, quando drobamos a entrada para 2n, deve quadruplicar o tempo, que bate com o exemplo de 1s para 4s.
+
+A complexidade Big-O analisa o comportamento assintotico, enquanto teste pontuais podem sofrer distorções.
+Constantes e termos menores: Em entradas pequenas, custos fixos ou termos de menor grau mascaram a taxa real de crescimento.
+Estado dos dados: O tempo muda dependendo se o vetor inicial já está ordenado, aleatório ou invertido.
+Ambiente de execução: Processos em segundo plano, uso de cache e variações do hardware interferem no tempo de relógio.
+

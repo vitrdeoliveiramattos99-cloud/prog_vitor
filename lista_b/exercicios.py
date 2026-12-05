@@ -30,27 +30,19 @@ def bubble_sort(lista):
     comparacoes = 0
     trocas = 0
 
-    for passada in range(n - 1):
+    for fim in range(n - 1, 0, -1):
         trocou = False
-        for i in range(n - 1 - passada):
+        for i in range(fim):
             comparacoes += 1
             if copia[i] > copia[i + 1]:
                 copia[i], copia[i + 1] = copia[i + 1], copia[i]
-    comparacoes = 0
-    trocas = 0
-    for fim in range(N - 1, 0, -1):
-        trocou = False
-        for i in range(fim - 1):
-            comparacoes += 1
-            if lista[i] > lista[i + 1]:
-                lista[i], lista[i + 1] = lista[i + 1], lista[i]
-
                 trocas += 1
                 trocou = True
         if not trocou:
             break
 
     return (copia, comparacoes, trocas)
+
 
 def selection_sort(lista):
     """Selection sort crescente. Devolve (lista_ordenada, comparacoes,
@@ -81,11 +73,11 @@ def insertion_sort(lista):
     copia = lista.copy()
     n = len(copia)
 
-    for i in range(n - 1):
-        atual = lista[i]
+    for i in range(1, n):
+        atual = copia[i]
         j = i - 1
         while j >= 0 and copia[j] > atual:
-            copia[j + 1] = copia 
+            copia[j + 1] = copia[j]
             j = j - 1
         copia[j + 1] = atual
 
@@ -125,8 +117,8 @@ def eh_palindromo(texto):
     while esquerda < direita:
         if texto[esquerda] != texto[direita]:
             return False
-    esquerda = esquerda + 1
-    direita = direita -1
+        esquerda = esquerda + 1
+        direita = direita - 1
 
     return True
 
@@ -178,7 +170,7 @@ def soma_maxima_janela(lista, k):
         if soma > maior:
             maior = soma
 
-    return soma
+    return maior
 
 
 
@@ -206,15 +198,41 @@ def conta_janelas_acima(lista, k, limite):
 
 def conta_frequencias(lista):
     """Dicionario com a frequencia de cada valor."""
-    pass
+    frequencias = {}
+
+    for valor in lista:
+        if valor in frequencias:
+            frequencias[valor] = frequencias[valor] + 1
+        else:
+            frequencias[valor] = 1
+
+    return frequencias
 
 
 def mais_frequente(lista):
     """Valor mais frequente; em empate, o que apareceu primeiro.
     Lista nao vazia."""
-    pass
+    frequencias = conta_frequencias(lista)
+
+    melhor = lista[0]
+    for valor in lista:
+        if frequencias[valor] > frequencias[melhor]:
+            melhor = valor
+
+    return melhor
 
 
 def primeiro_unico(lista):
     """Primeiro valor que aparece uma unica vez, ou None. Use dicionario."""
-    pass
+    frequencias = {}
+    for valor in lista:
+        if valor in frequencias:
+            frequencias[valor] += 1
+        else:
+            frequencias[valor] = 1
+            
+    for valor in lista:
+        if frequencias[valor] == 1:
+            return valor
+            
+    return None
